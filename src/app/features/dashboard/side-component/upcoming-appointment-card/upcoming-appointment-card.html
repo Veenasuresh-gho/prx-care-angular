@@ -155,13 +155,16 @@
         </button>
         @if (appointment.AppointmentStatus === 'Confirmed') {
         <button type="button" class="flex h-11 w-full items-center justify-center gap-2 cursor-pointer
-               rounded-lg border border-red-200 bg-red-50 px-4
-               text-sm font-semibold text-red-600
-               transition-all duration-200
-               hover:border-red-300 hover:bg-red-100
-               active:scale-[0.98]
-               sm:w-auto">
+           rounded-lg border border-red-200 bg-red-50 px-4
+           text-sm font-semibold text-red-600
+           transition-all duration-200
+           hover:border-red-300 hover:bg-red-100
+           active:scale-[0.98]
+           sm:w-auto" (click)="openCancelDialog()">
 
+            <span class="material-icons text-[17px]">
+                cancel
+            </span>
 
             Cancel Appointment
         </button>

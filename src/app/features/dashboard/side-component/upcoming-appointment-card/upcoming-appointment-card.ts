@@ -7,10 +7,10 @@ import {
 } from '@angular/core';
 
 import { NgOptimizedImage } from '@angular/common';
+import { Router } from '@angular/router';
 
 import { StatusBadge } from '../../../../components/status-badge/status-badge';
 import { CancelAppointment } from '../../../../components/cancel-appointment/cancel-appointment';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-upcoming-appointment-card',
@@ -24,12 +24,11 @@ import { Router } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UpcomingAppointmentCard {
+
   private readonly router = inject(Router);
 
   @Input() appointment: any;
-
   @Input() isLoading = false;
-
   @Input() patientId: any;
 
   showCancelDialog = signal(false);
