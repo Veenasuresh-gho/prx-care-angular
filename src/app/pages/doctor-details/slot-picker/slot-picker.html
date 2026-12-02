@@ -98,8 +98,12 @@
     title="Appointment Details" description="Review your appointment details before continuing">
     <!-- Sheet Content -->
     <div class="space-y-6">
-        <app-appointment-preview-sheet [doctor]="doctorDetails()" [selectedDate]="selectedDate()"
+        <!-- <app-appointment-preview-sheet [doctor]="doctorDetails()" [selectedDate]="selectedDate()"
             [selectedSlot]="selectedSlot()" [patient]="patientDetails()">
+        </app-appointment-preview-sheet> -->
+        <app-appointment-preview-sheet [doctor]="doctorDetails()" [selectedDate]="selectedDate()"
+            [selectedSlot]="selectedSlot()" [patient]="patientDetails()"
+            (appointmentDataChange)="onAppointmentDataChange($event)">
         </app-appointment-preview-sheet>
     </div>
     <!-- Sheet Footer -->

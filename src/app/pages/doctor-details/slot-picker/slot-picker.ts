@@ -67,15 +67,22 @@ export class SlotPicker implements OnInit {
     this.onDateSelect(new Date());
   }
 
+  onAppointmentDataChange(data: {
+    reason: string;
+    notes: string;
+    appointmentType: string;
+  }): void {
+    this.appointmentData = {
+      ...data
+    };
+  }
+
   onDateSelect(date: Date): void {
     if (!this.doctorId) return;
-
     this.selectedDate.set(date);
     this.selectedSlot.set(null);
     this.isLoading.set(true);
-
     const formattedDate = formatDateToMMDDYYYYFromDate(date);
-
     const tv = [
       { T: 'dk1', V: this.doctorId },
       { T: 'dk2', V: formattedDate },
