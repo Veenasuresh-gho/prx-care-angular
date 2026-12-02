@@ -62,6 +62,16 @@ export class VerifyOtp {
       document.getElementById(`otp-${index - 1}`)?.focus();
     }
   }
+  private redirectAfterLogin(): void {
+
+    const searchData = sessionStorage.getItem('careSearchResult');
+
+    if (searchData) {
+      this.router.navigate(['/schedule-appointment']);
+    } else {
+      this.router.navigate(['/dashboard']);
+    }
+  }
 
   resendOtp(): void {
 
@@ -156,12 +166,12 @@ export class VerifyOtp {
 
           if (token) {
             this.authService.setToken(token);
-
           }
-          this.router.navigate(['/dashboard']);
           this.verified.emit();
+          this.redirectAfterLogin();
           return;
         }
+
 
         this.loading = false;
 

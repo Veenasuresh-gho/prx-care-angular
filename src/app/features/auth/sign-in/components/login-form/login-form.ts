@@ -13,7 +13,7 @@ import { Button } from '../../../../../components/button/button';
 @Component({
   selector: 'app-login-form',
   standalone: true,
-  imports: [ReactiveFormsModule, CustomInput,Button],
+  imports: [ReactiveFormsModule, CustomInput, Button],
   templateUrl: './login-form.html',
 
 })
@@ -47,6 +47,17 @@ export class LoginForm {
       passwordControl.setValidators([Validators.required]);
     }
     passwordControl.updateValueAndValidity();
+  }
+
+  private redirectAfterLogin(): void {
+
+    const searchData = sessionStorage.getItem('careSearchResult');
+
+    if (searchData) {
+      this.router.navigate(['/schedule-appointment']);
+    } else {
+      this.router.navigate(['/dashboard']);
+    }
   }
 
   submit(): void {
@@ -86,7 +97,9 @@ export class LoginForm {
         const token = response.Data?.[0]?.[0]?.Token;
         if (token) {
           this.authService.setToken(token);
-          this.router.navigate(['/dashboard']);
+          if (!data.useOtp) {
+            this.redirectAfterLogin();
+          }
         }
         this.isLoading = false;
         if (data.useOtp) {
