@@ -91,16 +91,11 @@
         </div>
     </div>
 </div>
-<!-- ========================================= -->
-<!-- Appointment Sheet -->
-<!-- ========================================= -->
+
 <app-sheet [open]="isSheetOpen" (openChange)="isSheetOpen = $event" side="right" width="500px"
     title="Appointment Details" description="Review your appointment details before continuing">
     <!-- Sheet Content -->
     <div class="space-y-6">
-        <!-- <app-appointment-preview-sheet [doctor]="doctorDetails()" [selectedDate]="selectedDate()"
-            [selectedSlot]="selectedSlot()" [patient]="patientDetails()">
-        </app-appointment-preview-sheet> -->
         <app-appointment-preview-sheet [doctor]="doctorDetails()" [selectedDate]="selectedDate()"
             [selectedSlot]="selectedSlot()" [patient]="patientDetails()"
             (appointmentDataChange)="onAppointmentDataChange($event)">
