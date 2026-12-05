@@ -8,7 +8,8 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-side-component',
   standalone: true,
-  imports: [UpcomingAppointmentCard, MatIconModule, Button, HomeCareSection],
+  imports: [UpcomingAppointmentCard, MatIconModule,
+    Button, HomeCareSection],
   templateUrl: './side-component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
